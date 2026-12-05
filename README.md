@@ -1,7 +1,7 @@
 # Session Value vs. Next Click
 
 RL for long-horizon recommendation. CS 6001 Master's Project, Texas Tech University.
-Author: Tafara Kasparov Mhangami. Advisor: Dr. Tianxi Ji.
+Author: Tafara Kasparov Mhangami.
 Full report: [report.pdf](report.pdf)
 
 A recommender that ranks by predicted watch ratio (the "next click") serves the
