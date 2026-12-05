@@ -24,6 +24,8 @@ lhrec/
 scripts/
   run_experiments.py   main experiment (3 gammas x 3 seeds) and clickbait-harm sweep
   analyze.py           reloads saved checkpoints, re-evaluates every policy, writes tables + survival curves
+  reproduce_all.sh     runs everything from scratch, then compare_to_reference.py
+  compare_to_reference.py  checks fresh results against results/reference/
   paired_stats.py      user-level paired comparisons with bootstrap CIs
   ceiling_check.py     diagnostic reference: oracle that never shows clickbait
   make_figures.py      figures/*.png
@@ -31,6 +33,23 @@ scripts/
 data/kuairec_caption_category.csv   from the KuaiRec GitHub repo (CC BY-SA 4.0)
 results/  figures/
 ```
+
+## Reproduce everything and check it against the report
+
+```bash
+pip install -r requirements.txt
+bash scripts/reproduce_all.sh
+```
+
+This retrains every model from scratch (about 2 hours on a 2-core CPU), regenerates
+all tables and figures, and then runs `scripts/compare_to_reference.py`, which
+compares the fresh numbers with the ones reported in `report.pdf` (frozen in
+`results/reference/`). Retraining is seeded but not bit-identical across machines,
+so the checker allows small differences in session return and requires the policy
+ranking and the sign of every paired comparison to match.
+
+To check only the evaluation (minutes, no retraining), run
+`python scripts/analyze.py` and compare its table with Section 7 of the report.
 
 ## Reproduce (CPU only, about 1.5 hours on 2 cores)
 

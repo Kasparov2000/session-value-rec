@@ -1,0 +1,46 @@
+Full from-scratch reproduction on 2026-12-05 (2-core CPU, Linux, Python 3, PyTorch CPU) in a clean copy with no saved results.
+Command: bash scripts/reproduce_all.sh
+
+== comparison with the report
+
+[synthetic] session return per policy (held-out users)
+Policy                     report    fresh    diff  tol    ok
+Random                       6.92     6.92   +0.00  0.50   yes
+Popularity                   3.03     3.03   +0.00  0.50   yes
+Greedy (MF)                  8.22     8.22   +0.00  0.50   yes
+Greedy + diversity          10.42    10.42   +0.00  0.50   yes
+Myopic oracle               12.09    12.09   +0.00  0.50   yes
+DQN (gamma=0)                9.51     9.51   +0.00  0.55   yes
+DQN (gamma=0.5)             12.47    12.47   +0.00  0.50   yes
+DQN (gamma=0.9)             12.89    12.89   +0.00  0.76   yes
+policy ranking identical: yes
+[synthetic] DQN (gamma=0.9) paired gain, sign must match and CI must exclude zero on the same side
+  vs Greedy (MF)            report +4.67 [+4.12,+5.24]  fresh +4.67 [+4.12,+5.24]  yes
+  vs Greedy + diversity     report +2.47 [+2.05,+2.89]  fresh +2.47 [+2.05,+2.89]  yes
+  vs Myopic oracle          report +0.80 [+0.29,+1.30]  fresh +0.80 [+0.29,+1.30]  yes
+  vs DQN (gamma=0)          report +3.38 [+3.00,+3.77]  fresh +3.38 [+3.00,+3.77]  yes
+
+[sweep] DQN (gamma=0.9) minus myopic oracle, by clickbait harm (sign must match)
+  h=0.0   report -3.24  fresh -3.24  yes
+  h=0.25  report -3.39  fresh -3.39  yes
+  h=0.5   report +1.17  fresh +1.17  yes
+  h=0.75  report +6.32  fresh +6.32  yes
+
+[kuairec] session return per policy (held-out users)
+Policy                     report    fresh    diff  tol    ok
+Random                      14.42    14.42   +0.00  0.50   yes
+Popularity                  16.52    16.52   +0.00  0.50   yes
+Greedy (MF)                 16.68    16.68   +0.00  0.50   yes
+Greedy + diversity          18.06    18.06   +0.00  0.50   yes
+Myopic oracle               22.29    22.29   +0.00  0.50   yes
+DQN (gamma=0)               18.93    18.93   +0.00  1.00   yes
+DQN (gamma=0.5)             20.61    20.61   +0.00  1.10   yes
+DQN (gamma=0.9)             20.45    20.45   +0.00  0.98   yes
+policy ranking identical: yes
+[kuairec] DQN (gamma=0.9) paired gain, sign must match and CI must exclude zero on the same side
+  vs Greedy (MF)            report +3.77 [+3.13,+4.43]  fresh +3.77 [+3.13,+4.43]  yes
+  vs Greedy + diversity     report +2.39 [+1.77,+3.00]  fresh +2.39 [+1.77,+3.00]  yes
+  vs Myopic oracle          report -1.84 [-3.41,-0.33]  fresh -1.84 [-3.41,-0.33]  yes
+  vs DQN (gamma=0)          report +1.52 [+1.15,+1.91]  fresh +1.52 [+1.15,+1.91]  yes
+
+ALL CHECKS PASSED (5/5 groups passed, 0 skipped)
